@@ -255,3 +255,78 @@ int valid_sensor(Sensor s) {
 -> 패딩 규칙 이해해야함!
 
 
+### 실무 미션
+
+1. M04-T01. Bus 배열 {{12,125},{23,60},{70,0}}를 순회하며 노선과 남은 분·초를 출력하라.
+
+#include <stdio.h>
+
+typedef struct {
+    int route;
+    int sec;
+} Bus;
+
+int main(void) {
+
+    Bus buses[3] = {
+        {12, 125},
+        {23, 60},
+        {70, 0}
+    };
+
+    for (int i = 0; i < 3; i++) {
+            printf("%d %d min %d sec\n", buses[i].route, buses[i].sec / 60, buses[i].sec % 60);
+        }    
+    
+    return 0;
+}
+
+2. M04-T02. Sensor update를 호출하기 전후 기존값을 출력하고 -1 입력으로 갱신 실패 시 보존되는지 확인하라.
+
+
+### 미니 프로젝트
+
+1. M04-P01. 가상 습도 콘솔 v3: typedef struct {int h;State state;} Log;로 6개 기록을 만들고 입력 50,46,50,53,-1,46의 상태를 저장한 뒤 전체 기록을 출력하라.
+
+typedef enum {
+    OFF = 0,
+    ON = 1
+} State;
+
+typedef struct {
+    int h;
+    State state;
+} Log;
+
+State next_state(State previous, int h) {
+    if (h < 0 || h > 100) {
+        return OFF;
+    }
+    if (h <= 47) {
+        return ON;
+    }
+    if (h >= 53) {
+        return OFF;
+    }
+    return previous;
+}
+
+int main(void) {
+
+    int a[6] = {50, 46, 50, 53, -1, 46};
+    Log logs[6];
+    State s = OFF;
+
+    for (int i = 0; i < 6; i++) {
+        s = next_state(s, a[i]);
+    logs[i].h = a[i];
+    logs[i].state = s;
+    }
+
+    for (int i = 0; i < 6; i++) {
+        printf("%d %d\n", logs[i].h, logs[i].state);
+    }
+
+    
+    return 0;
+}
